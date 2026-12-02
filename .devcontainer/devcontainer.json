@@ -1,1 +1,45 @@
+{
+  "name": "Fullstack Cloud Dev",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+
+  // Modular runtimes and CLI tools
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12",
+      "installTools": true
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts",
+      "nodeGypDependencies": true
+    }
+  },
+
+  // Language tools & mobile-friendly editor settings
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "editor.fontSize": 15,
+        "editor.lineHeight": 24,
+        "editor.minimap.enabled": false,
+        "workbench.layout.control": "separated",
+        "terminal.integrated.fontSize": 14,
+        "python.defaultInterpreterPath": "/usr/local/bin/python3"
+      },
+      "extensions": [
+        // Python tools
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff",
+        // Node / JavaScript tools
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  },
+
+  // Automatically install dependencies after the container builds
+  "postCreateCommand": "python3 -m pip install --upgrade pip && if [ -f package.json ]; then npm install; fi && if [ -f requirements.txt ]; then pip install -r requirements.txt; fi",
+
+  "remoteUser": "vscode"
+}
 
